@@ -1,0 +1,23 @@
+for ciclo in range(50):  # Máx. 50 iteraciones
+
+    # PRIORIDAD 1: Parada de emergencia por turbulencia
+    if caudal > 25:
+        print(f"[Ciclo {ciclo+1}] ALARMA: Turbulencia destructiva")
+        break  # Activa salida de alarma y detiene el lazo
+
+    # PRIORIDAD 2: Caudal por debajo del óptimo (< 12 L/min)
+    elif caudal < 12:
+        print(f"[Ciclo {ciclo+1}] Ajuste: Abriendo electroválvula")
+        caudal += 1.5  # Incremento de apertura
+
+    # PRIORIDAD 3: Zona óptima de destilación (12 – 18 L/min)
+    elif 12 <= caudal <= 18:
+        print(f"[Ciclo {ciclo+1}] Ajuste: Caudal en zona óptima")
+        caudal += 0.1  # Ajuste fino para mantener estabilidad
+
+    # PRIORIDAD 4: Caudal alto pero no crítico (18 – 25 L/min)
+    else:
+        print(f"[Ciclo {ciclo+1}] Ajuste: Exceso de flujo")
+        caudal -= 2.0  # Reducción parcial de compuerta
+
+    print(f"    → Caudal actual: {caudal:.2f} L/min")

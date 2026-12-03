@@ -1,0 +1,17 @@
+power_sdm = {
+    "0x00": {"phase": "L1", "data_format": "Float32", "alarm_threshold": 250.0, "unit": "V"},
+    "0x02": {"phase": "L2", "data_format": "Float32", "alarm_threshold": 250.0, "unit": "V"},
+    "0x06": {"phase": "L1", "data_format": "Float32", "alarm_threshold": 100.0, "unit": "A"},
+    "0x46": {"phase": "System", "data_format": "Float32", "alarm_threshold": 52.0, "unit": "Hz"}
+}
+
+MAX_CONSULTAS = 10   # Control numérico del ciclo
+
+for i in range(MAX_CONSULTAS):
+    direccion = input("Dirección hexadecimal (o 'salir'): ").strip()
+
+    if direccion.lower() == "salir":
+        print("Consulta finalizada.")
+        break
+
+    registro = power_sdm.get(direccion)   # acceso seguro
