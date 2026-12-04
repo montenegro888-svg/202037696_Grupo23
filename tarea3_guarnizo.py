@@ -12,19 +12,19 @@ Original file is located at
 # ------------------------------------------------------------
 modbus_tuf = {
     "0x01": {
-        "register_name": "Flow_Rate ",
+        "register_name": "Flow_Rate",
         "unit": "m3/h",
         "multiplier": 0.1,
         "modbus_type": "Holding"
     },
     "0x03": {
-        "register_name": "Energy_Flow_Rate ",
+        "register_name": "Energy_Flow_Rate",
         "unit": "m/s",
         "multiplier": 0.01,
         "modbus_type": "Input"
     },
     "0x09": {
-        "register_name": "Positive_accumulator ",
+        "register_name": "Positive_accumulator",
         "unit": "m3",
         "multiplier": 1.0,
         "modbus_type": "Holding"
