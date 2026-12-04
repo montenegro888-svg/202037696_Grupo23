@@ -19,7 +19,6 @@ mppt_phocos = {
 intentos = 3
 
 while intentos > 0:
-
     consulta = input(
         "Ingrese una dirección hexadecimal (0x10, 0x11, 0x15):0x99"
     )
@@ -32,7 +31,6 @@ while intentos > 0:
         print("Max Safe Value:", registro.get("max_safe_value"))
         print("System Flag:", registro.get("system_flag"))
         break
-
     else:
         intentos -= 1
         print("Registro no encontrado.")
