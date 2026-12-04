@@ -11,20 +11,21 @@ Original file is located at
 sistema_activo = True
 temperatura = 118
 contador = 0
-MAX_INTERACIONES = 15
-while sistema_activo and contador < MAX_INTERACIONES:
+MAX_ITERACIONES = 15
+
+while sistema_activo and contador < MAX_ITERACIONES:
     if temperatura > 130:
         print("ALERTA CRÍTICA: Parada de emergencia")
         sistema_activo = False
     elif temperatura < 115:
         print("Estado: Calentando autoclave")
         temperatura += 2
-    elif temperatura >= 115 and temperatura <= 121:
+        elif 115 <= temperatura <= 121:
         print("Estado: Fase estable de esterilización")
         temperatura += 1
     else:
         print("Estado: Enfriamiento activo")
         temperatura -= 3
-    contador += 1  # Equivale a contador = contador + 1
-if contador >= MAX_INTERACIONES and sistema_activo:
+    contador += 1 # Equivale a contador = contador + 1
+if contador >= MAX_ITERACIONES and sistema_activo:
     print("Registro finalizado")
